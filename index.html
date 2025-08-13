@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI design – e‑book, który rozwieje wątpliwości</title>
+  <meta name="description" content="E‑book o UI design: pełna wiedza o projektowaniu graficznym stron. Zrozumiale, konkretnie, z przykładami i checklistami. Cena: 10 zł." />
+  <meta property="og:title" content="UI design – e‑book" />
+  <meta property="og:description" content="E‑book, który rozwieje wątpliwości dotyczące projektowania graficznego stron. Cena: 10 zł." />
+  <meta property="og:type" content="product" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #0f172a;
+      --muted: #9fb0c7;
+      --text: #e5eefc;
+      --primary: #7c3aed; /* fiolet */
+      --primary-900: #5325a8;
+      --accent: #22d3ee;   /* cyjan */
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(2, 6, 23, .5);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,.25), transparent),
+                  radial-gradient(1000px 600px at 120% 10%, rgba(34,211,238,.12), transparent),
+                  var(--bg);
+      color: var(--text); line-height: 1.55; letter-spacing: .1px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(11,18,32,.6); z-index: 50; border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand .logo {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 6px 18px rgba(124,58,237,.35);
+    }
+    .nav a.cta { padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 600; box-shadow: 0 8px 24px rgba(124,58,237,.35); border: 0; }
+
+    /* Hero */
+    .hero { padding: 64px 0 32px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.35); padding: 6px 10px; border-radius: 999px; }
+    .title { font-size: clamp(32px, 6vw, 54px); line-height: 1.05; margin: 12px 0; letter-spacing: -.5px; }
+    .lead { font-size: clamp(16px, 2.2vw, 20px); color: #c6d3ea; }
+    .price { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 10px; font-size: 15px; color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-primary, .btn-ghost { padding: 14px 18px; border-radius: 12px; font-weight: 600; border: 1px solid transparent; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #00121f; box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+    .btn-ghost { background: rgba(148,163,184,.08); color: var(--text); border-color: rgba(148,163,184,.18); }
+    .trust { display: flex; align-items: center; gap: 14px; margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+    .book { position: relative; aspect-ratio: 4/5; border-radius: var(--radius); background: linear-gradient(160deg, rgba(124,58,237,.18), rgba(34,211,238,.12)); padding: 22px; box-shadow: var(--shadow); }
+    .book .cover { position: absolute; inset: 14px; border-radius: 12px; background: linear-gradient(160deg, #0c1426, #121d36);
+      border: 1px solid rgba(148,163,184,.15); display: grid; padding: 22px; }
+    .cover h3 { font-size: clamp(22px, 3.6vw, 32px); margin: 0 0 8px; }
+    .cover p { color: #a9bada; margin: 0 0 auto; }
+    .cover .badge { margin-top: auto; align-self: end; display: inline-flex; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(124,58,237,.35); background: rgba(124,58,237,.12); color: #cdbdff; font-size: 12px; }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    h2.section-title { font-size: clamp(24px, 4.6vw, 34px); margin: 0 0 14px; }
+    p.section-lead { color: #c6d3ea; margin: 0 0 24px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid rgba(148,163,184,.12); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .muted { color: var(--muted); font-size: 15px; }
+
+    .bullets { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bullet { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid rgba(148,163,184,.12); border-radius: 14px; padding: 14px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--accent)); margin-top: 6px; flex: 0 0 10px; }
+
+    .price-box { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; align-items: center; }
+    .pricing { background: linear-gradient(160deg, rgba(124,58,237,.16), rgba(34,211,238,.12)); border: 1px solid rgba(148,163,184,.18); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .pricing .tag { display: inline-flex; gap: 8px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(34,211,238,.35); background: rgba(34,211,238,.12); color: #a9faff; font-size: 12px; }
+    .guarantee { background: var(--card); border: 1px solid rgba(148,163,184,.12); border-radius: var(--radius); padding: 18px; }
+
+    .faq { display: grid; gap: 12px; }
+    details { background: var(--card); border: 1px solid rgba(148,163,184,.12); border-radius: 12px; padding: 12px 14px; }
+    details summary { cursor: pointer; font-weight: 600; }
+
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+
+    /* Utilities */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .center { text-align: center; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .features, .bullets, .price-box, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "UI design — e‑book",
+    "description": "E‑book, który rozwieje wątpliwości dotyczące projektowania graficznego stron. Pełna wiedza o UI design.",
+    "brand": {"@type": "Brand", "name": "Twoja Marka"},
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "PLN",
+      "price": "10",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✦</div>
+        <a href="#top" aria-label="Strona główna">UI design – e‑book</a>
+      </div>
+      <nav>
+        <a href="#spis">Spis treści</a>&nbsp;&nbsp;&nbsp;
+        <a href="#faq">FAQ</a>&nbsp;&nbsp;&nbsp;
+        <a class="cta" href="#kup">Kup teraz – 10 zł</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">PDF • natychmiastowy dostęp</span>
+        <h1 class="title">UI design — e‑book, który rozwieje wątpliwości dotyczące projektowania graficznego stron</h1>
+        <p class="lead">Konkretnie, bez lania wody. Dostajesz <strong>pełną wiedzę o UI design</strong> — od fundamentów po praktyczne wzorce i checklisty. Uwzględniamy także wymogi sektora publicznego (np. dostępność).</p>
+        <div class="price">Cena przedsprzedażowa: <strong>10 zł</strong> • PDF (ok. 120 stron)</div>
+        <div class="cta-row">
+          <a class="btn-primary" href="#kup">Kup teraz – 10 zł</a>
+          <a class="btn-ghost" href="#spis">Zobacz, co jest w środku</a>
+        </div>
+        <div class="trust">🔒 Bezpieczna płatność • 📥 Link do pobrania od razu po zakupie • ♻️ Aktualizacje w cenie</div>
+      </div>
+      <div>
+        <div class="book" aria-hidden="true">
+          <div class="cover">
+            <h3>UI design</h3>
+            <p>E‑book, który rozwieje wątpliwości dotyczące projektowania graficznego stron.</p>
+            <div class="badge">PDF • 10 zł</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VALUE PROPS / WHY -->
+  <section>
+    <div class="container features">
+      <div class="card">
+        <h3>Gotowe wzorce</h3>
+        <p class="muted">Układy, hierarchia, siatki, typografia, skale, systemy odstępów – wszystko po ludzku i na przykładach.</p>
+      </div>
+      <div class="card">
+        <h3>Decyzje bez stresu</h3>
+        <p class="muted">Co działa, a co jest zbędnym „fajerwerkiem”. Dostajesz jasne reguły, żeby nie błądzić.</p>
+      </div>
+      <div class="card">
+        <h3>Wymogi publiczne</h3>
+        <p class="muted">Omawiamy kluczowe wymogi dla sektora publicznego (np. WCAG/dostępność), by projekt był zgodny i czytelny.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT / SPIS -->
+  <section id="spis">
+    <div class="container">
+      <h2 class="section-title">Co znajdziesz w e‑booku</h2>
+      <p class="section-lead">Pełna wiedza o UI design w pigułce – od fundamentów po wdrożenie.</p>
+      <div class="bullets">
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>Fundamenty UI</strong> – kolor, typografia, kontrast, siatki, skale, rytm pionowy, ikonografia.
+        </div></div>
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>Komponenty i wzorce</strong> – nawigacja, karty, formularze, listy, tabele, filtry, stan pusty, błędy.
+        </div></div>
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>System design</strong> – tokeny, biblioteka komponentów, warianty, dostępność, dokumentacja.
+        </div></div>
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>Dostępność (a11y)</strong> – praktyczne checklisty zgodności i szybkie testy (np. kontrast, focus, klawiatura).
+        </div></div>
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>Proces i współpraca</strong> – od briefu po handoff: jak rozmawiać z devami i nie tracić jakości.
+        </div></div>
+        <div class="bullet"><div class="dot"></div><div>
+          <strong>Case studies</strong> – przykłady ekranów przed/po oraz gotowe decyzje projektowe.
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / CTA -->
+  <section id="kup">
+    <div class="container price-box">
+      <div class="pricing">
+        <span class="tag">Oferta</span>
+        <h2 class="section-title">Cena: 10 zł</h2>
+        <p class="section-lead">Dostęp do pliku PDF natychmiast po opłaceniu. Aktualizacje w cenie.</p>
+        <!--
+          👉 PODŁĄCZENIE PŁATNOŚCI:
+          Zamień href="#" poniżej na link do bramki (np. Stripe Checkout, Tpay, Przelewy24, PayU).
+          Przykład (Stripe): https://buy.stripe.com/{YOUR_CHECKOUT_LINK}
+        -->
+        <div class="cta-row">
+          <a class="btn-primary" id="payBtn" href="#" rel="nofollow noopener">Kup teraz – 10 zł</a>
+          <a class="btn-ghost" href="#faq">Masz pytania? FAQ</a>
+        </div>
+        <p class="muted" style="margin-top:10px">Jeśli nie masz jeszcze linku do płatności, możesz tymczasowo dodać <code>mailto:</code> do ręcznej obsługi zamówień.</p>
+      </div>
+      <div class="guarantee">
+        <h3>Co dostajesz</h3>
+        <ul class="muted">
+          <li>PDF do pobrania od razu po zakupie</li>
+          <li>Aktualizacje bez dopłat</li>
+          <li>Checklista i wzorce UI do natychmiastowego użycia</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ — najczęściej zadawane pytania</h2>
+      <div class="faq">
+        <details>
+          <summary>Czy dostanę e‑book od razu po zakupie?</summary>
+          <p class="muted">Tak. Po opłaceniu dostajesz link do pobrania PDF. Jeśli wybierzesz płatność manualną (np. przelew), wyślemy plik po zaksięgowaniu.</p>
+        </details>
+        <details>
+          <summary>W jakim formacie otrzymam materiał?</summary>
+          <p class="muted">PDF (czytelny na komputerze, tablecie i telefonie). Wersję EPUB dodamy w aktualizacjach.</p>
+        </details>
+        <details>
+          <summary>Czy e‑book obejmuje wymogi państwowe?</summary>
+          <p class="muted">Opisujemy wymagania dostępności (np. WCAG) stosowane w sektorze publicznym oraz praktyczne checklisty, by projekt był czytelny i zgodny.</p>
+        </details>
+        <details>
+          <summary>Jaka jest polityka zwrotów?</summary>
+          <p class="muted">Jeśli e‑book nie spełni oczekiwań, napisz w ciągu 14 dni — pomożemy lub zwrócimy środki zgodnie z regulaminem sprzedaży treści cyfrowych.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <strong>UI design — e‑book</strong>
+          <p class="muted">© 2025 Twoja marka. Wszelkie prawa zastrzeżone.</p>
+        </div>
+        <div>
+          <p><a href="#" class="muted">Polityka prywatności</a></p>
+          <p><a href="#" class="muted">Regulamin</a></p>
+          <p><a href="#" class="muted">Kontakt</a></p>
+        </div>
+        <div>
+          <p class="muted">Masz pytania? Napisz: <a href="mailto:kontakt@twojadomena.pl">kontakt@twojadomena.pl</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // UX: płynne przewijanie
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Placeholder płatności jeśli brak linku — pokaż alert, by nie gubić konwersji
+    const payBtn = document.getElementById('payBtn');
+    payBtn?.addEventListener('click', (e) => {
+      if (payBtn.getAttribute('href') === '#') {
+        e.preventDefault();
+        const mail = 'kontakt@twojadomena.pl';
+        const subject = encodeURIComponent('Zamówienie e‑booka UI design (10 zł)');
+        const body = encodeURIComponent('Chcę kupić e‑book. Proszę o link do płatności.');
+        const choice = confirm('Nie podłączono jeszcze linku do płatności. Czy chcesz wysłać maila z zamówieniem?');
+        if (choice) window.location.href = `mailto:${mail}?subject=${subject}&body=${body}`;
+      }
+    });
+  </script>
+</body>
+</html>
